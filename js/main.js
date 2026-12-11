@@ -1,9 +1,6 @@
 /* ------------------------------------------------------------------
    CONFIGURACIÓN DE CONTACTO
-   Escribe aquí el correo del proyecto. El formulario prepara un correo
-   con los datos rellenados y lo abre en el programa de correo de la familia.
-   (Más adelante se puede conectar a un servicio de formularios para que
-   el envío sea directo, sin abrir el correo.)
+   Escribe aquí el correo del proyecto. Se usa en los enlaces de contacto.
    ------------------------------------------------------------------ */
 var CONTACT_EMAIL = 'activaasturias@gmail.com'; // provisional: cambiar a info@secundariaactivaenasturias.es cuando funcione el reenvío
 
@@ -70,44 +67,6 @@ var CONTACT_EMAIL = 'activaasturias@gmail.com'; // provisional: cambiar a info@s
     new IntersectionObserver(function (e) { heroOut = !e[0].isIntersecting; updFloat(); }).observe(hero);
     new IntersectionObserver(function (e) { joinIn = e[0].isIntersecting; updFloat(); }, { threshold: 0.05 }).observe(join);
   }
-
-  // Formulario
-  var form = document.getElementById('form');
-  var msg = form.querySelector('.form-msg');
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var ok = true;
-    form.querySelectorAll('[required]').forEach(function (el) {
-      var valid = el.type === 'checkbox' ? el.checked : el.checkValidity() && el.value.trim() !== '';
-      (el.closest('.field') || el.closest('.check')).classList.toggle('invalid', !valid);
-      if (!valid) ok = false;
-    });
-    if (!ok) {
-      msg.textContent = 'Revisa los campos marcados, por favor.';
-      msg.classList.add('error');
-      return;
-    }
-    var d = new FormData(form);
-    var lines = [
-      'Nombre: ' + d.get('nombre'),
-      'Correo: ' + d.get('email'),
-      'Teléfono: ' + (d.get('telefono') || '—'),
-      'Localidad: ' + (d.get('localidad') || '—'),
-      'Edad del hijo o hija: ' + (d.get('curso') || '—'),
-      '',
-      (d.get('mensaje') || '')
-    ];
-    var url = 'mailto:' + CONTACT_EMAIL +
-      '?subject=' + encodeURIComponent('Quiero saber más · Secundaria Activa en Asturias') +
-      '&body=' + encodeURIComponent(lines.join('\n'));
-    window.location.href = url;
-    msg.classList.remove('error');
-    msg.textContent = 'Gracias. Se ha abierto tu correo con el mensaje preparado: solo tienes que enviarlo.';
-  });
-  form.addEventListener('input', function (e) {
-    var box = e.target.closest('.field, .check');
-    if (box) box.classList.remove('invalid');
-  });
 
   // Aparición suave
   var items = document.querySelectorAll('.reveal');
